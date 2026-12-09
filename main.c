@@ -1,15 +1,24 @@
 #include <stdio.h>
-#include <windows.h>
-#include <stdlib.h>
+#include <windows.h> // sleep
+#include <stdlib.h> // system / rand
+#include <time.h> // funcionamento junto ao rand() para sortear a função doença
 
 void menuPrincipal(int sPet[]);
-void imprimeMenu(void);
+void avancarTempo(int sPet[], int *dias);
+void petDoente(int sPet[]);
 
 void menuPrincipal(int sPet[]){
-    int vivo = (1 == 1);
-    int escolhaMenu = 0;
+    int vivo = 1;
+    int escolhaMenu = 0, diasVivo = 0;
     
+    sPet[0] = 0; //dias vivos
+    sPet[1] = 5; //felicidade
+    sPet[2] = 10; //limpeza
+    sPet[3] = 0; //fome
+    sPet[4] = 0; //doente
+
     do{
+        
         system("cls");
         printf("======================\n");
         printf("     MENU-PRINCIPAL   \n");
@@ -28,6 +37,7 @@ void menuPrincipal(int sPet[]){
         switch (escolhaMenu){
 
         case 1:
+           avancarTempo(sPet, &diasVivo);
         break;
 
         case 2:
@@ -58,18 +68,79 @@ void menuPrincipal(int sPet[]){
         break;
         
         }
+        
+        //condição vitoria
+        if(sPet[0] == 24){
+            diasVivo++;
+            sPet[0] = 0;
+        }
+        if(diasVivo == 7){
+            vivo = 0;
+            printf("O PET SOBREVIVIEU POR 7 DIAS E MORREU POR VELHICE! R.I.P \n");
+            system("pause");
+        }
 
-    }while(vivo || escolhaMenu != 6);
+    }while(vivo && escolhaMenu != 6);
+}
+
+void avancarTempo(int sPet[], int *dias){
+    int horasDoente;
+    float sorteioCura;
+
+    system("cls");
+    printf("AVANÇANDO O TEMPO EM 8 HORAS.\n");
+    system("pause");
+
+    sPet[0] = sPet[0] + 8; // horas vivo
+    sPet[1] = sPet[1] - 2; //-2 felicidade
+    sPet[2] = sPet[2] - 2; //-2 limpeza
+    sPet[3] = sPet[3] + 2; //+2 fome
+
+    petDoente(sPet);
+
+    if(sPet[4]){ 
+        sorteioCura = (rand() % 100 ) + 1;
+        horasDoente += 8;
+
+        if(horasDoente == 8){
+            if(sorteioCura <= 33.3){
+                sPet[4] = 0;
+                horasDoente = 0;
+            }
+        }else if(horasDoente == 16){
+            if(sorteioCura <= 66.6){
+            sPet[4] = 0;
+            horasDoente = 0;
+            }  
+        }else if(horasDoente == 24){
+            sPet[4] = 0;
+            horasDoente = 0;
+        }
+        
+    }
+}
+
+void petDoente(int sPet[]){
+    int sorteioDoente = 0;
+    char pausa;
+
+    sorteioDoente = (rand() % 100 ) + 1;
+
+    if(sorteioDoente <= 25){ // 25% de chance de ficar doente
+        sPet[4] = 1;
+        printf("O PET ESTÁ DOENTE!\n");
+        system("pause");
+    }
 }
 
 void main(){
-    int statusPet[4];
+    int statusPet[5];
 
     printf("======================\n");
     printf("      TAMAGOTCHI      \n");
     printf("======================\n");
     Sleep(1500);
-    
-    menuPrincipal(statusPet);
 
+    srand(time(NULL)); // randomiza o numero aleatório
+    menuPrincipal(statusPet);
 }
