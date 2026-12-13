@@ -274,6 +274,10 @@ void brincarPet(int sPet[]){
         system("pause");
         sPet[1] = sPet[1] + 3;
     }
+
+    if(sPet[1] > 10){
+        sPet[1] = 10;
+    }
 }
 
 void main(){
